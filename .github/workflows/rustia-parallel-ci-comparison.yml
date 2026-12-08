@@ -1,0 +1,24 @@
+---
+name: Rustia CI layout comparison
+'on':
+  push:
+    branches:
+    - codex/rustia-parallel-ci-spike
+    paths:
+    - ".github/workflows/rustia-parallel-ci-*.yml"
+    - ".github/scripts/parallel-ci-preflight.js"
+permissions:
+  contents: read
+jobs:
+  before:
+    uses: "./.github/workflows/rustia-parallel-ci-baseline.yml"
+  after:
+    uses: "./.github/workflows/rustia-parallel-ci-trial.yml"
+  quick-failure:
+    uses: "./.github/workflows/rustia-parallel-ci-trial.yml"
+    with:
+      fault: quick
+  audit-failure:
+    uses: "./.github/workflows/rustia-parallel-ci-trial.yml"
+    with:
+      fault: audit
